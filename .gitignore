@@ -1,2 +1,4 @@
 .venv/
+reports/
+targets.txt
 report_*.json

@@ -1,0 +1,31 @@
+name: Scheduled Security Recon Scan
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Nmap & Python Dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y nmap
+          pip install -r requirements.txt
+      - name: Run Security Audit
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          printf "example.com\n" > targets.txt
+          python recon_bot.py
+      - name: Upload Reports (JSON, MD, HTML, PDF)
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-audit-reports
+          path: reports/

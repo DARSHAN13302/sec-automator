@@ -1,0 +1,5 @@
+dnspython
+python-whois
+fpdf2
+requests
+rich
